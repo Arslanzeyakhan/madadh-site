@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madadh | AI phone assistant for small businesses</title>
-<meta name="description" content="Madadh answers your business phone with an AI assistant. It takes messages, opens tickets, books appointments, and sends consented reminders.">
-<meta name="theme-color" content="#0B120E">
+<meta name="description" content="Madadh answers your business phone with an AI assistant. It takes messages, opens tickets, books appointments, and sends reminders to people who agreed.">
+<meta name="theme-color" content="#26332A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Madadh">
 <meta property="og:title" content="Madadh | AI phone assistant for small businesses">
@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://arslanzeyakhan.github.io/madadh-site/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=50">
+<link rel="stylesheet" href="assets/site.css?v=62">
 <script>window.MADADH_GA_ID = ""; window.MADADH_TURNSTILE_SITE_KEY = ""; window.MADADH_LEAD_ENDPOINT = "";</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Madadh","url":"https://arslanzeyakhan.github.io/madadh-site/","logo":"https://arslanzeyakhan.github.io/madadh-site/assets/madadh-logo-512.png","description":"AI phone assistant for small businesses. Call answering, ticket queue, booking, and reminders."}</script>
 </head>
@@ -24,7 +24,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-inner">
-<a class="brand" href="index.html" aria-label="Madadh home"><img src="assets/madadh-logo-512.png" alt="" width="40" height="40">Madadh</a>
+<a class="brand" href="index.html" aria-label="Madadh home"><img src="assets/madadh-logo.png" alt="Madadh" width="88" height="48"></a>
 <div class="header-actions">
 <nav id="primary-nav" class="primary-nav" aria-label="Main">
 <ul><li><a href="services.html">Services</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="pipeline.html">Pipeline</a></li><li><a href="faq.html">FAQ</a></li><li><a href="demo.html">Demo</a></li><li><a href="contact.html">Contact</a></li></ul>
@@ -35,7 +35,7 @@
 </div>
 </header>
 <div class="cookie" id="cookie-banner" role="region" aria-label="Cookie notice" hidden>
-<p>We store only what this site needs. Analytics load only if you accept. See the <a href="cookies.html">Cookie Notice</a>.</p>
+<p>We only store what this site needs to work. Analytics load only if you accept. See the <a href="cookies.html">Cookie Notice</a>.</p>
 <div class="cookie-actions">
 <button class="btn btn-quiet" type="button" id="cookie-reject">Reject analytics</button>
 <button class="btn" type="button" id="cookie-accept">Accept analytics</button>
@@ -48,29 +48,63 @@
 <!-- 1. Swipe hero: eight service worlds. Without JS, world 1 shows and the rest stay hidden. -->
 <section class="hero" id="hero" data-world="0" aria-roledescription="carousel" aria-label="Madadh services">
 <div class="hero-bg" aria-hidden="true"><i class="w0 on"></i><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i><i class="w6"></i><i class="w7"></i></div>
+<div class="hero-dots" id="hero-dots" aria-hidden="true"><canvas class="dot-field__canvas"></canvas></div>
 
 <div class="hero-worlds">
 
 <div class="world is-active" data-idx="0" role="group" aria-roledescription="slide" aria-label="1 of 8">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="world-kicker">01 · After-hours answering</p>
+<p class="world-kicker">01 · After hours</p>
 <h1 class="world-head">2 AM. Burst pipe. Answered.</h1>
-<p class="world-sub">A call at 2:14 AM is answered by the assistant. It says it is AI, takes the address and the problem, and flags an emergency for your on-call contact.</p>
+<p class="world-sub">A pipe bursts at 2 AM. The assistant answers, says it is AI, and takes the address and the problem. You get alerted about the emergency right away.</p>
 <div class="world-cta"><a class="btn" href="#listen">Play a sample call</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Incoming</span><span>2:14 AM</span></div>
-<div class="phone-ring"><div class="ring">AI</div></div>
-<div class="ticket-card"><b>Emergency ticket</b><p>Burst pipe, water running</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Call answered</span>
-<span class="chip chip-b"><i></i>Emergency flagged</span>
-<span class="chip chip-c"><i></i>On-call contact notified</span>
-<div class="wchart" data-chart="answered"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -78,24 +112,56 @@
 <div class="world" data-idx="1" role="group" aria-roledescription="slide" aria-label="2 of 8">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="world-kicker">02 · Overflow cover</p>
+<p class="world-kicker">02 · Busy line</p>
 <h2 class="world-head">Three calls waiting. Zero missed.</h2>
-<p class="world-sub">When the line is busy, callers are answered in order. Each one becomes a ticket for your team instead of a voicemail nobody hears.</p>
+<p class="world-sub">Your line is busy. Callers still get answered, one by one. Each call becomes a ticket your team can act on, not a voicemail nobody hears.</p>
 <div class="world-cta"><a class="btn" href="#listen">See the overflow sample</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Line busy</span><span>Queue</span></div>
-<div class="art"><div class="queue"><i></i><i></i><i></i></div></div>
-<div class="ticket-card"><b>Ticket 1 of 3</b><p>Callback, kitchen sink leak</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>3 callers queued</span>
-<span class="chip chip-b"><i></i>Each becomes a ticket</span>
-<span class="chip chip-c"><i></i>Nothing left on voicemail</span>
-<div class="wchart" data-chart="overflow"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -104,23 +170,55 @@
 <div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="world-kicker">03 · Spanish-speaking callers</p>
-<h2 class="world-head">Spanish-speaking callers get help too.</h2>
-<p class="world-sub">The assistant speaks the languages you confirm at setup. Languages are confirmed before launch, not assumed.</p>
+<h2 class="world-head">Your Spanish-speaking callers get help too.</h2>
+<p class="world-sub">The assistant speaks the languages you choose at setup. We test each one before you go live.</p>
 <div class="world-cta"><a class="btn" href="#listen">Play the Spanish sample</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Incoming</span><span>Spanish</span></div>
-<div class="phone-ring"><div class="ring">ES</div></div>
-<div class="ticket-card"><b>Ticket</b><p>Water leak under the kitchen sink</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Languages confirmed first</span>
-<span class="chip chip-b"><i></i>Ticket fields filled</span>
-<span class="chip chip-c"><i></i>Told it is AI</span>
-<div class="wchart" data-chart="language"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -128,28 +226,56 @@
 <div class="world" data-idx="3" role="group" aria-roledescription="slide" aria-label="4 of 8">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="world-kicker">04 · Call-to-ticket queue</p>
+<p class="world-kicker">04 · Every call becomes a ticket</p>
 <h2 class="world-head">Every call becomes a ticket.</h2>
-<p class="world-sub">Name, address, reason, urgency, and window land in one queue. Each field fills in as the caller speaks.</p>
-<div class="world-cta"><a class="btn" href="services.html#svc-ticket">Read the ticket scope</a></div>
+<p class="world-sub">Name, address, problem, and urgency go into one queue. The fields fill in as the caller talks.</p>
+<div class="world-cta"><a class="btn" href="services.html#svc-ticket">See how tickets work</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Ticket</span><span>Live</span></div>
-<div class="art"><div class="fields">
-<p><span>Name</span>Dana R.</p>
-<p><span>Address</span>14 Oak Lane</p>
-<p><span>Reason</span>Water heater out</p>
-<p><span>Urgency</span>Same day</p>
-</div></div>
-</div></div>
-<span class="chip chip-a"><i></i>Name captured</span>
-<span class="chip chip-b"><i></i>Address captured</span>
-<span class="chip chip-c"><i></i>Urgency set</span>
-<div class="wchart" data-chart="urgency"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -159,22 +285,54 @@
 <div class="hero-copy">
 <p class="world-kicker">05 · Booking</p>
 <h2 class="world-head">Booked on the call, not later.</h2>
-<p class="world-sub">The assistant offers open times from one calendar you choose, then books, moves, or cancels within the rules you set.</p>
-<div class="world-cta"><a class="btn" href="services.html#svc-book">Read the booking scope</a></div>
+<p class="world-sub">It offers open times from your calendar. It books, moves, or cancels only within the rules you set.</p>
+<div class="world-cta"><a class="btn" href="services.html#svc-book">See how booking works</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Calendar</span><span>This week</span></div>
-<div class="art"><div class="cal"><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i></div></div>
-<div class="ticket-card"><b>Booked</b><p>Tuesday, 10:30 AM</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Open slots offered</span>
-<span class="chip chip-b"><i></i>Booked on the call</span>
-<span class="chip chip-c"><i></i>Your calendar, your rules</span>
-<div class="wchart" data-chart="booking"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -182,27 +340,56 @@
 <div class="world" data-idx="5" role="group" aria-roledescription="slide" aria-label="6 of 8">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="world-kicker">06 · Dead leads</p>
+<p class="world-kicker">06 · Old leads</p>
 <h2 class="world-head">Old leads, back on the calendar.</h2>
-<p class="world-sub">Quiet leads who agreed to hear from you get a follow-up that asks if they still need help. Replies go to your team.</p>
-<div class="world-cta"><a class="btn" href="services.html#svc-remind">Read the follow-up scope</a></div>
+<p class="world-sub">Leads who went quiet get a friendly check-in, but only if they agreed to hear from you. Any reply goes straight to your team.</p>
+<div class="world-cta"><a class="btn" href="services.html#svc-remind">See how follow-ups work</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Follow-up</span><span>Opted in</span></div>
-<div class="art"><div class="bubbles">
-<p class="bubble">Still need help with the kitchen sink?</p>
-<p class="bubble me">Yes, Thursday works.</p>
-</div></div>
-<div class="ticket-card"><b>Reply routed</b><p>Sent to your team</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Lead opted in</span>
-<span class="chip chip-b"><i></i>Follow-up sent</span>
-<span class="chip chip-c"><i></i>Reply routed to you</span>
-<div class="wchart" data-chart="revival"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -210,28 +397,56 @@
 <div class="world" data-idx="6" role="group" aria-roledescription="slide" aria-label="7 of 8">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="world-kicker">07 · Reviews after the job</p>
+<p class="world-kicker">07 · Reviews</p>
 <h2 class="world-head">Ask for the review while it is fresh.</h2>
-<p class="world-sub">A short message goes out after the job asking how it went and whether they would like to leave a review. Customers can opt out with one reply.</p>
-<div class="world-cta"><a class="btn" href="services.html#svc-remind">Read the review scope</a></div>
+<p class="world-sub">After the job, we send a short message: How did it go? Would you leave a review? One reply opts them out.</p>
+<div class="world-cta"><a class="btn" href="services.html#svc-remind">See how reviews work</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>After the job</span><span>Sample</span></div>
-<div class="art"><div class="bubbles">
-<p class="bubble">How did the visit go?</p>
-<p class="bubble me">Crew was on time. Thanks.</p>
-<p class="pill">Review link sent</p>
-</div></div>
-<div class="ticket-card"><b>Opt-out</b><p>Reply STOP to stop messages</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Job marked done</span>
-<span class="chip chip-b"><i></i>Review request sent</span>
-<span class="chip chip-c"><i></i>Opt-out honored</span>
-<div class="wchart" data-chart="rating"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -241,25 +456,54 @@
 <div class="hero-copy">
 <p class="world-kicker">08 · Human handoff</p>
 <h2 class="world-head">A person gets the ticket, not a voicemail.</h2>
-<p class="world-sub">When a caller needs a person, the assistant passes the ticket to your on-call contact with the details already filled in.</p>
+<p class="world-sub">When a caller needs a real person, the ticket goes to your on-call contact with all the details already filled in.</p>
 <div class="world-cta"><a class="btn" href="how-it-works.html">See how it works</a></div>
 </div>
 <div class="hero-stage" aria-hidden="true">
-<div class="hero-atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
-
-<div class="hero-object"><div class="phone">
-<div class="phone-top"><span>Handoff</span><span>Next step</span></div>
-<div class="art"><div class="bubbles">
-<p class="pill">On-call contact notified</p>
-<p class="bubble">Caller told the next step</p>
-</div></div>
-<div class="ticket-card"><b>Passed to on-call</b><p>Burst pipe, water running</p><span class="fill"><i></i></span></div>
-</div></div>
-<span class="chip chip-a"><i></i>Ticket passed</span>
-<span class="chip chip-b"><i></i>Contact notified</span>
-<span class="chip chip-c"><i></i>Caller told the next step</span>
-<div class="wchart" data-chart="handoff"></div>
-
+<div class="dash" data-dash>
+<span class="dash-glow"></span>
+<div class="dash-head">
+<div><p class="dash-eyebrow">Live overview</p><p class="dash-title" data-dash-title>Call activity</p></div>
+<span class="dash-live"><i></i>Live</span>
+</div>
+<div class="dash-main">
+<div class="dash-gauge" data-gauge>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle class="gauge-track" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-pulse" cx="100" cy="100" r="80"></circle>
+<circle class="gauge-ring" cx="100" cy="100" r="80"></circle>
+</svg>
+<div class="gauge-center"><p><strong data-gauge-num>87</strong><span>%</span></p><small>Answered</small></div>
+</div>
+<div class="dash-side">
+<div class="dash-load">
+<div class="dash-load-head"><span>Today's load</span><b>42%</b></div>
+<div class="dash-progress"><i></i></div>
+<p class="dash-note">Calls handled by the assistant</p>
+</div>
+<div class="dash-bars">
+<span class="dash-bar" style="--i:0;--h:42%"><i></i></span>
+<span class="dash-bar" style="--i:1;--h:68%"><i></i></span>
+<span class="dash-bar" style="--i:2;--h:54%"><i></i></span>
+<span class="dash-bar" style="--i:3;--h:86%"><i></i></span>
+<span class="dash-bar" style="--i:4;--h:73%"><i></i></span>
+</div>
+</div>
+</div>
+<div class="dash-foot">
+<div class="dash-avatars"><span>AR</span><span>JM</span><span>LK</span><span>+3</span></div>
+<p class="dash-uptime"><b>99.99%</b> uptime this month</p>
+</div>
+<div class="dash-float dash-float-tr">
+<span class="dash-float-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<span><small>This week</small><b>+18%</b></span>
+</div>
+<div class="dash-float dash-float-bl">
+<small>Daily active</small>
+<b>2,480</b>
+<span class="mini-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:88%"></i><i style="--h:64%"></i></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -283,38 +527,187 @@
 <div class="progress-bar" aria-hidden="true"><i id="hero-bar"></i></div>
 <span class="swipe-hint" id="swipe-hint">Swipe to change service</span>
 </div>
-<p class="wrap note hero-note">Sample calls, names, and numbers on this page are illustrative. The assistant tells every caller it is AI.</p>
+<p class="wrap note hero-note">Sample calls, names, and numbers on this page are made up for illustration. The assistant always tells callers it is AI.</p>
 </section>
 
-<section class="story-wrap" id="story" data-world="0" aria-labelledby="story-title">
-<div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">How it works</p><h2 id="story-title">One call, start to finish.</h2></div>
-<div class="story">
-<div class="story-visual" aria-hidden="true">
-<div class="story-stage">
-<span class="story-float f1" aria-hidden="true"></span><span class="story-float f2" aria-hidden="true"></span><span class="story-float f3" aria-hidden="true"></span>
-<div class="sp on"><div class="sp-ring"></div></div>
-<div class="sp"><div class="sp-bell">Hello, this is the assistant<small>An AI system. Said at the start of every call.</small></div></div>
-<div class="sp"><div class="sp-ticket"><b>New ticket</b><span>Name: Dana R.</span><span>Issue: Water heater leaking</span><span>Urgency: Same day</span><span>Callback: 555-0142</span></div></div>
-<div class="sp"><div class="sp-cal"><i></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i><i></i></div></div>
-<div class="sp"><div class="ticket-card big"><b>Queue</b><p>Water heater, same day</p><span class="fill"><i></i></span></div></div>
+<section class="tl" id="story" aria-labelledby="story-title">
+
+<article class="tl-card tl-beige" id="tl-01" aria-labelledby="tl-h-1">
+<span class="tl-shape s1" aria-hidden="true"></span>
+<span class="tl-shape s2" aria-hidden="true"></span>
+<div class="tl-wrap">
+<div class="tl-copy">
+<span class="tl-num" aria-hidden="true">01</span>
+<div class="reveal-content">
+<p class="tl-kicker"><i></i>How it works</p>
+<h2 id="story-title" class="tl-title">One call, start to finish.</h2>
+</div>
+<div class="reveal-content tl-d1 tl-gap">
+<p class="tl-step">Step 01</p>
+<h3 id="tl-h-1" class="tl-step-title">A call comes in.</h3>
+<p class="tl-text">The phone rings after hours, during a rush, or while your line is busy.</p>
+</div>
+<div class="tl-feats reveal-content tl-d2">
+<div class="tl-feat tl-glass tl-hovercard">
+<span class="tl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span>After hours</span>
+</div>
+<div class="tl-feat tl-glass tl-hovercard">
+<span class="tl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+<span>Busy line</span>
 </div>
 </div>
-<div class="story-steps">
-<div class="step-block reveal" data-step="0"><span class="num-big">01</span><h3>A call comes in.</h3><p>Calls reach the assistant after hours, during a rush, or when the line is busy.</p></div>
-<div class="step-block reveal" data-step="1"><span class="num-big">02</span><h3>It answers and says what it is.</h3><p>The assistant opens by saying it is an AI system, then asks what the caller needs.</p></div>
-<div class="step-block reveal" data-step="2"><span class="num-big">03</span><h3>It gathers the details.</h3><p>Name, address, issue, urgency and a good time for a callback, all captured in one clean record.</p></div>
-<div class="step-block reveal" data-step="3"><span class="num-big">04</span><h3>It books or logs a ticket.</h3><p>A time is offered from the calendar you connect, or the request goes to your queue.</p></div>
-<div class="step-block reveal" data-step="4"><span class="num-big">05</span><h3>Your team sees it first.</h3><p>You get the summary. Emergencies go to the on-call contact you set up.</p></div>
+</div>
+<div class="tl-stage reveal-content tl-d1">
+<figure class="tl-phone tl-glass tl-hovercard" aria-hidden="true">
+<div class="tl-phone-top">
+<span class="tl-pulse"><i></i><i></i><i></i></span>
+<span class="tl-tag">Incoming call</span>
+<span class="tl-live"><i></i>Live</span>
+</div>
+<div class="tl-ring">
+<span class="tl-ring-wave"></span><span class="tl-ring-wave w2"></span>
+<span class="tl-ring-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+</div>
+<p class="tl-phone-title">Call activity</p>
+<div class="tl-skel"><i style="--w:88%"></i><i style="--w:62%"></i><i style="--w:74%"></i></div>
+<div class="tl-wave"><i style="--h:.3;--n:0"></i><i style="--h:.55;--n:1"></i><i style="--h:.8;--n:2"></i><i style="--h:.45;--n:3"></i><i style="--h:.95;--n:4"></i><i style="--h:.6;--n:5"></i><i style="--h:.35;--n:6"></i><i style="--h:.75;--n:7"></i><i style="--h:.5;--n:8"></i><i style="--h:.9;--n:9"></i><i style="--h:.4;--n:10"></i><i style="--h:.65;--n:11"></i><i style="--h:.3;--n:12"></i><i style="--h:.55;--n:13"></i></div>
+</figure>
+</div>
+</div>
+</article>
+
+<article class="tl-card tl-cream tl-flip" id="tl-02" aria-labelledby="tl-h-2">
+<span class="tl-shape s1" aria-hidden="true"></span>
+<div class="tl-wrap">
+<div class="tl-stage reveal-content tl-d1">
+<div class="tl-dash tl-glass tl-hovercard" aria-hidden="true">
+<div class="tl-dash-grid">
+<div class="tl-stat">
+<span class="tl-stat-label">Answered</span>
+<strong class="tl-stat-num"><span data-tl-count="87">0</span><em>%</em></strong>
+<span class="tl-spark"><i style="--h:36%"></i><i style="--h:58%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:60%"></i><i style="--h:88%"></i></span>
+</div>
+<div class="tl-tile">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 5 14 2.5-7h6"/></svg>
+</div>
+<div class="tl-learn">
+<p class="tl-learn-head"><span>Call activity</span><span class="tl-live"><i></i>Live</span></p>
+<div class="tl-bar-row"><span>Greeting</span><div class="tl-pbar"><i style="--v:92%"></i></div><b>92%</b></div>
+<div class="tl-bar-row"><span>AI notice</span><div class="tl-pbar"><i style="--v:100%"></i></div><b>100%</b></div>
 </div>
 </div>
 </div>
-<nav class="story-rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></nav>
+</div>
+<div class="tl-copy">
+<span class="tl-num" aria-hidden="true">02</span>
+<div class="reveal-content">
+<p class="tl-kicker"><i></i>Step 02</p>
+<h3 id="tl-h-2" class="tl-step-title tl-step-lg">It answers and says it is AI.</h3>
+<p class="tl-text">The assistant says it is AI, then asks what the caller needs.</p>
+</div>
+<div class="reveal-content tl-d1">
+<a class="btn tl-btn" href="#listen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>Play a sample call</a>
+</div>
+</div>
+</div>
+</article>
+
+<article class="tl-card tl-beige" id="tl-03" aria-labelledby="tl-h-3">
+<span class="tl-dotbg" aria-hidden="true"></span>
+<span class="tl-shape s1" aria-hidden="true"></span>
+<div class="tl-wrap">
+<div class="tl-copy">
+<span class="tl-num" aria-hidden="true">03</span>
+<div class="reveal-content">
+<p class="tl-kicker"><i></i>Step 03</p>
+<h3 id="tl-h-3" class="tl-step-title tl-step-lg">It gathers the details.</h3>
+<p class="tl-text">Name, address, problem, urgency, and a good time to call back. All saved in one neat record.</p>
+</div>
+<div class="tl-feats reveal-content tl-d1">
+<div class="tl-feat tl-glass tl-hovercard">
+<span class="tl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span>Name and address</span>
+</div>
+<div class="tl-feat tl-glass tl-hovercard">
+<span class="tl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span>Urgency and callback time</span>
+</div>
+</div>
+</div>
+<div class="tl-stage reveal-content tl-d1">
+<div class="tl-orbit" aria-hidden="true">
+<span class="tl-orbit-ring r1"></span>
+<span class="tl-orbit-ring r2"></span>
+<div class="tl-orbit-core">
+<strong><span data-tl-count="99.99" data-dec="2">0</span><em>%</em></strong>
+<span>Uptime this month</span>
+</div>
+<span class="tl-orbit-ico i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+<span class="tl-orbit-ico i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+<span class="tl-orbit-ico i3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+</div>
+</div>
+</div>
+</article>
+
+<article class="tl-card tl-cream tl-flip" id="tl-04" aria-labelledby="tl-h-4">
+<span class="tl-shape s1" aria-hidden="true"></span>
+<div class="tl-wrap">
+<div class="tl-stage reveal-content tl-d1">
+<div class="tl-book tl-glass tl-hovercard" aria-hidden="true">
+<p class="tl-book-head"><span>Booking</span><span class="tl-live"><i></i>Live</span></p>
+<div class="tl-cal"><i></i><i></i><i class="hit"></i><i></i><i></i><i class="hit"></i><i></i><i></i></div>
+<div class="tl-ticketq"><b>Queue</b><p>Water heater, same day</p><span class="fill"><i></i></span></div>
+</div>
+</div>
+<div class="tl-copy">
+<span class="tl-num" aria-hidden="true">04</span>
+<div class="reveal-content">
+<p class="tl-kicker"><i></i>Step 04</p>
+<h3 id="tl-h-4" class="tl-step-title tl-step-lg">It books or logs a ticket.</h3>
+<p class="tl-text">A time is offered from the calendar you connect, or the request goes to your queue.</p>
+</div>
+<div class="reveal-content tl-d1">
+<a class="btn tl-btn" href="services.html#svc-ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>See how tickets work</a>
+</div>
+</div>
+</div>
+</article>
+
+<article class="tl-card tl-dark tl-center" id="tl-05" aria-labelledby="tl-h-5">
+<span class="tl-dotbg" aria-hidden="true"></span>
+<span class="tl-shape s1" aria-hidden="true"></span>
+<div class="tl-wrap">
+<div class="tl-center-in">
+<span class="tl-num" aria-hidden="true">05</span>
+<div class="reveal-content">
+<p class="tl-kicker"><i></i>Step 05</p>
+<h3 id="tl-h-5" class="tl-title tl-title-xl">Your team sees it first.</h3>
+</div>
+<p class="tl-text tl-text-xl reveal-content tl-d1">You get a short summary. Emergencies go straight to the on-call person you choose.</p>
+<div class="reveal-content tl-d2"><a class="btn tl-btn tl-btn-sage" href="contact.html">Request a setup call</a></div>
+<p class="tl-trust reveal-content tl-d2">The assistant tells every caller it is AI.</p>
+</div>
+</div>
+</article>
+
+<nav class="tl-nav" id="tl-nav" aria-label="Timeline progress">
+<div class="tl-bar">
+<i class="tl-fill" id="tl-fill"></i>
+<a class="tl-dot" href="#tl-01" style="--y:0%" aria-label="Step 01: A call comes in"><span>01</span></a>
+<a class="tl-dot" href="#tl-02" style="--y:25%" aria-label="Step 02: It answers and says it is AI"><span>02</span></a>
+<a class="tl-dot" href="#tl-03" style="--y:50%" aria-label="Step 03: It gathers the details"><span>03</span></a>
+<a class="tl-dot" href="#tl-04" style="--y:75%" aria-label="Step 04: It books or logs a ticket"><span>04</span></a>
+<a class="tl-dot" href="#tl-05" style="--y:100%" aria-label="Step 05: Your team sees it first"><span>05</span></a>
+</div>
+</nav>
 </section>
 
-<section class="section sec-world" data-world="2" id="listen" aria-labelledby="listen-title"><i class="sec-float" data-speed="120" aria-hidden="true"></i>
+<section class="section sec-world sec-fx" data-world="2" id="listen" aria-labelledby="listen-title"><i class="sec-float" data-speed="120" aria-hidden="true"></i>
+<div class="fx-layer" aria-hidden="true"><i class="fx-blob b1"></i><i class="fx-blob b2"></i><i class="fx-blob b3"></i><i class="fx-blob b4"></i><i class="fx-dot d1"></i><i class="fx-dot d2"></i><i class="fx-dot d3"></i><i class="fx-dot d4"></i><i class="fx-dot d5"></i><i class="fx-dot d6"></i></div>
 <div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">Call simulator</p><h2 id="listen-title">Hear a sample call.</h2><p class="lede">Pick a trade and a scenario, then play the call. Every name and number is invented for illustration.</p></div>
+<div class="section-head reveal"><p class="eyebrow">Call simulator</p><h2 id="listen-title">Hear a sample call.</h2><p class="lede">Pick a trade and a scenario, then press play. Every name and number is made up to show you how it works.</p></div>
 <div class="sim-stage reveal" id="sim">
 <div class="sim-col">
 <h4 id="sim-trade-label">Trade</h4>
@@ -334,7 +727,7 @@
 <p class="sim-caption" id="sim-caption" aria-live="polite"></p>
 </div>
 <div class="sim-col">
-<p class="transcript-empty" id="sim-empty">Press play to hear the sample call.</p>
+<p class="transcript-empty" id="sim-empty">Press play to hear a sample call.</p>
 <div class="transcript" id="sim-transcript" aria-live="polite"></div>
 <div class="ticket" id="sim-ticket" hidden></div>
 <div class="sim-track" aria-hidden="true"><i id="sim-track-bar"></i></div>
@@ -343,9 +736,10 @@
 </div>
 </section>
 
-<section class="section deep sec-world" data-world="3" id="before-after" aria-labelledby="ba-title"><i class="sec-float" data-speed="160" aria-hidden="true"></i>
+<section class="section deep sec-world sec-fx" data-world="3" id="before-after" aria-labelledby="ba-title"><i class="sec-float" data-speed="160" aria-hidden="true"></i>
+<div class="fx-layer" aria-hidden="true"><i class="fx-blob b1"></i><i class="fx-blob b2"></i><i class="fx-blob b3"></i><i class="fx-blob b4"></i><i class="fx-dot d1"></i><i class="fx-dot d2"></i><i class="fx-dot d3"></i><i class="fx-dot d4"></i><i class="fx-dot d5"></i><i class="fx-dot d6"></i></div>
 <div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">Before and after</p><h2 id="ba-title">Same call. Two outcomes.</h2><p class="lede">A sample scenario, illustrative only. It shows what happens to one call with and without an answer.</p></div>
+<div class="section-head reveal"><p class="eyebrow">Before and after</p><h2 id="ba-title">Same call. Two outcomes.</h2><p class="lede">One sample call. See what happens with an answer, and without one.</p></div>
 <div class="ba-wrap reveal" id="ba">
 <div>
 <div class="ba-tabs" role="group" aria-label="Choose outcome">
@@ -356,8 +750,8 @@
 </div>
 <div>
 <div class="ba-slider" style="--split:50%">
-<div class="ba-side before"><span class="tag">Before</span><h3>Voicemail nobody returns</h3><p>The call rings out at 6:42 pm. The caller moves on to the next plumber.</p></div>
-<div class="ba-side after"><span class="tag">After</span><h3>A ticket and a booking</h3><p>The call is answered, logged and offered a window before the caller hangs up.</p></div>
+<div class="ba-side before"><span class="tag">Before</span><h3>A voicemail nobody answers</h3><p>The phone rings out at 6:42 pm. The caller moves on to the next plumber.</p></div>
+<div class="ba-side after"><span class="tag">After</span><h3>Answered, logged, and booked</h3><p>The call is answered and logged. The caller gets a time slot before they hang up.</p></div>
 <div class="ba-handle" aria-hidden="true"></div>
 <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the before and after outcomes">
 </div>
@@ -369,114 +763,217 @@
 
 <section class="section sec-world" data-world="1" id="roi-section" aria-labelledby="roi-title"><i class="sec-float" data-speed="140" aria-hidden="true"></i>
 <div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">Missed-call estimate</p><h2 id="roi-title">What a missed call may cost.</h2><p class="lede">Change the numbers to match your business. This is an estimate with the assumptions shown, not a promise of results.</p></div>
+<div class="section-head reveal"><p class="eyebrow">Missed-call calculator</p><h2 id="roi-title">What a missed call may cost.</h2><p class="lede">Change the numbers to match your business. This is an estimate, not a promise.</p></div>
 <div class="roi reveal" id="roi">
-<div class="roi-inputs">
-<div class="field"><label for="roi-calls">Calls a week</label><input id="roi-calls" type="number" min="0" step="1" inputmode="numeric" value="60"></div>
-<div class="field"><label for="roi-missed">Share of calls missed today (%)</label><input id="roi-missed" type="number" min="0" max="100" step="1" inputmode="numeric" value="20"></div>
-<div class="field"><label for="roi-job">Average job value ($)</label><input id="roi-job" type="number" min="0" step="1" inputmode="numeric" value="350"></div>
-<div class="field"><label for="roi-low">Missed callers who could book, low (%)</label><input id="roi-low" type="number" min="0" max="100" step="1" inputmode="numeric" value="25"></div>
-<div class="field"><label for="roi-high">Missed callers who could book, high (%)</label><input id="roi-high" type="number" min="0" max="100" step="1" inputmode="numeric" value="40"></div>
+<div class="roi-panel" role="group" aria-label="Estimate controls">
+<div class="roi-slider">
+<div class="roi-slider-head"><label for="roi-calls">How many calls do you get per week?</label><output id="roi-calls-val" for="roi-calls">60</output></div>
+<input class="roi-range" id="roi-calls" type="range" min="0" max="300" step="1" value="60">
+</div>
+<div class="roi-slider">
+<div class="roi-slider-head"><label for="roi-missed">What percentage of calls do you miss?</label><output id="roi-missed-val" for="roi-missed">20</output></div>
+<input class="roi-range" id="roi-missed" type="range" min="0" max="100" step="1" value="20">
+</div>
+<div class="roi-slider">
+<div class="roi-slider-head"><label for="roi-job">Average value of one job ($)</label><output id="roi-job-val" for="roi-job">$350</output></div>
+<input class="roi-range" id="roi-job" type="range" min="0" max="5000" step="10" value="350">
+</div>
+<div class="roi-slider">
+<div class="roi-slider-head"><label for="roi-low">Low estimate: how many missed calls become jobs (%)</label><output id="roi-low-val" for="roi-low">25</output></div>
+<input class="roi-range" id="roi-low" type="range" min="0" max="100" step="1" value="25">
+</div>
+<div class="roi-slider">
+<div class="roi-slider-head"><label for="roi-high">High estimate: how many missed calls become jobs (%)</label><output id="roi-high-val" for="roi-high">40</output></div>
+<input class="roi-range" id="roi-high" type="range" min="0" max="100" step="1" value="40">
+</div>
 <p class="error" id="roi-error" role="alert"></p>
 </div>
-<div class="roi-out" id="roi-out">
-<p>Missed calls a month, estimated</p>
-<strong class="roi-big" id="roi-missed-month">0</strong>
-<p>Jobs that could be won back a month</p>
-<strong class="roi-big" id="roi-jobs">0</strong>
-<p>Revenue range a month, before costs</p>
-<strong class="roi-big" id="roi-rev">$0</strong>
+<div class="roi-stats" id="roi-stats">
+<article class="roi-card" style="--d:100ms">
+<span class="roi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/><line x1="17" y1="3" x2="22" y2="8"/><line x1="22" y1="3" x2="17" y2="8"/></svg></span>
+<p class="roi-num"><strong class="roi-big" id="roi-missed-month">0</strong><span class="roi-suf">/mo</span></p>
+<h3>Calls you miss per month</h3>
+<p>How many calls your business may miss each month.</p>
+</article>
+<article class="roi-card" style="--d:200ms">
+<span class="roi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+<p class="roi-num"><strong class="roi-big" id="roi-jobs-low">0</strong><span class="roi-suf">+</span></p>
+<h3>Extra jobs you could get (low estimate)</h3>
+<p>Missed calls that could turn into real jobs.</p>
+</article>
+<article class="roi-card" style="--d:300ms">
+<span class="roi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+<p class="roi-num"><strong class="roi-big" id="roi-jobs-high">0</strong><span class="roi-suf">+</span></p>
+<h3>Extra jobs you could get (high estimate)</h3>
+<p>Missed calls that could turn into real jobs.</p>
+</article>
+<article class="roi-card" style="--d:400ms">
+<span class="roi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+<p class="roi-num"><strong class="roi-big" id="roi-rev-high">$0</strong><span class="roi-suf">/mo</span></p>
+<h3>Extra revenue each month (high estimate)</h3>
+<p>What those extra jobs could be worth each month, before expenses.</p>
+</article>
+</div>
+<div class="roi-foot">
+<p class="roi-range-note" id="roi-range-note">Extra revenue each month: $4,550 to $7,280 (estimate). Extra jobs each month: 13 to 21 (estimate).</p>
 <div class="roi-chart" id="roi-chart" aria-hidden="true">
 <div class="rc-row"><span>Calls a week</span><i style="--v:1"></i></div>
 <div class="rc-row"><span>Missed</span><i id="rc-missed" style="--v:0.2"></i></div>
-<div class="rc-row"><span>Could book, high</span><i id="rc-high" style="--v:0.08"></i></div>
+<div class="rc-row"><span>Could become jobs (high)</span><i id="rc-high" style="--v:0.08"></i></div>
 </div>
-<p class="assump">Assumes 52 weeks, <span id="roi-a-calls">60</span> calls a week, <span id="roi-a-missed">20</span>% missed, a <span id="roi-a-job">$350</span> average job, and <span id="roi-a-low">25</span> to <span id="roi-a-high">40</span>% of missed callers booking.</p>
+<p class="assump">These numbers are estimates based on your answers and 52 weeks a year. Real results will vary. We cannot promise extra revenue.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="section night sec-world" data-world="4" id="services" aria-labelledby="services-title"><i class="sec-float" data-speed="120" aria-hidden="true"></i>
+<section class="section night sec-world svc-world svc-sc" data-world="0" id="services" aria-labelledby="services-title">
+<div class="svc-bg" aria-hidden="true"><span class="svc-orb o1"></span><span class="svc-orb o2"></span><span class="svc-orb o3"></span><span class="svc-shape sh1"></span><span class="svc-shape sh2"></span><span class="svc-shape sh3"></span><span class="svc-shape sh4"></span><span class="svc-shape sh5"></span><span class="svc-shape sh6"></span><span class="svc-grid"></span><span class="svc-grain"></span></div>
 <div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">Services</p><h2 id="services-title">Four jobs, one assistant.</h2><p class="lede">Choose a service to see what is included and what is not.</p></div>
+<div class="section-head svc-head reveal"><p class="eyebrow">Services</p><h2 id="services-title">Four jobs, one assistant.</h2><p class="lede">Pick a service to see what it includes, and what it does not.</p></div>
 <div class="svc-tabs reveal" role="tablist" aria-label="Services">
-<button class="svc-tab" role="tab" type="button" id="tab-call" aria-controls="svc-call" aria-selected="true" tabindex="0">Call answering</button>
-<button class="svc-tab" role="tab" type="button" id="tab-ticket" aria-controls="svc-ticket" aria-selected="false" tabindex="-1">Ticket queue</button>
-<button class="svc-tab" role="tab" type="button" id="tab-book" aria-controls="svc-book" aria-selected="false" tabindex="-1">Booking</button>
-<button class="svc-tab" role="tab" type="button" id="tab-remind" aria-controls="svc-remind" aria-selected="false" tabindex="-1">Reminders</button>
+<button class="svc-tab" role="tab" type="button" id="tab-call" aria-controls="svc-call" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call answering</span></button>
+<button class="svc-tab" role="tab" type="button" id="tab-ticket" aria-controls="svc-ticket" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg><span>Ticket queue</span></button>
+<button class="svc-tab" role="tab" type="button" id="tab-book" aria-controls="svc-book" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Booking</span></button>
+<button class="svc-tab" role="tab" type="button" id="tab-remind" aria-controls="svc-remind" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Reminders</span></button>
 </div>
+<div class="svc-card reveal">
 <div class="svc-panel" role="tabpanel" id="svc-call" aria-labelledby="tab-call">
+<div class="svc-split">
+<div class="svc-copy">
+<span class="svc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+<span class="svc-kicker">Job 01 of 4</span>
 <h3>Call answering</h3>
-<p class="lede">The assistant answers your business line with a greeting that says it is AI. It answers common questions from the information you approve, takes messages, and transfers to your team when you set a rule for it.</p>
-<div class="svc-cols">
-<div><h4>Included</h4><ul><li>Greeting and call script written with you</li><li>Answers from the information you approve</li><li>Message capture with name and callback number</li><li>Transfers to staff for the reasons and hours you choose</li></ul></div>
-<div><h4>Not included</h4><ul><li>Answers that are not in your approved information. It takes a message instead.</li><li>Medical, legal, or financial advice</li><li>Promises about staff availability</li></ul></div>
+<p class="svc-lede">The assistant answers your business line and says it is AI. It answers common questions from the info you approve, takes messages, and passes calls to your team when you set a rule for it.</p>
+<p class="svc-cta"><a class="svc-link" href="contact.html">Request a setup call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
+</div>
+<div class="svc-side">
+<div class="svc-incl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Included</h4>
+<ul><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Greeting and call script written with you</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Answers from the information you approve</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Takes messages with name and callback number</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Transfers to staff for the reasons and hours you choose</span></li></ul>
+</div>
+<div class="svc-excl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Safe boundaries</h4>
+<ul><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Answers that are not in your approved information. It takes a message instead.</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Medical, legal, or financial advice</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Promises about when your staff can be there</span></li></ul>
+</div>
+</div>
 </div>
 </div>
 <div class="svc-panel" role="tabpanel" id="svc-ticket" aria-labelledby="tab-ticket" hidden>
+<div class="svc-split">
+<div class="svc-copy">
+<span class="svc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg></span>
+<span class="svc-kicker">Job 02 of 4</span>
 <h3>Ticket queue</h3>
-<p class="lede">Each call or web request becomes a ticket with the caller's details, the reason, urgency, and a short summary. The ticket goes to the person you choose.</p>
-<div class="svc-cols">
-<div><h4>Included</h4><ul><li>Categories and urgency rules you define</li><li>Delivery to a staff email address or staff phone</li><li>A simple queue you can review</li><li>An optional daily summary email</li></ul></div>
-<div><h4>Not included</h4><ul><li>Changes inside other systems, unless you request that integration in writing</li><li>A replacement for your helpdesk or CRM</li></ul></div>
+<p class="svc-lede">Every call or web request becomes a ticket with the caller's details, the reason, urgency, and a short summary. It goes to the person you choose.</p>
+<p class="svc-cta"><a class="svc-link" href="contact.html">Request a setup call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
+</div>
+<div class="svc-side">
+<div class="svc-incl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Included</h4>
+<ul><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Categories and urgency rules you set</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Sent to a staff email or phone</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A simple queue you can review</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>An optional daily summary email</span></li></ul>
+</div>
+<div class="svc-excl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Safe boundaries</h4>
+<ul><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Changes inside other systems, unless you request that connection in writing</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>A replacement for your helpdesk or CRM</span></li></ul>
+</div>
+</div>
 </div>
 </div>
 <div class="svc-panel" role="tabpanel" id="svc-book" aria-labelledby="tab-book" hidden>
+<div class="svc-split">
+<div class="svc-copy">
+<span class="svc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+<span class="svc-kicker">Job 03 of 4</span>
 <h3>Booking</h3>
-<p class="lede">The assistant offers open times from one calendar you choose, then books, moves, or cancels appointments within the rules you set.</p>
-<div class="svc-cols">
-<div><h4>Included</h4><ul><li>Connection to one calendar you own</li><li>Rules for services, lengths, buffer time, and hours</li><li>Confirmation to the caller</li></ul></div>
-<div><h4>Not included</h4><ul><li>Calendars or booking systems we have not confirmed in discovery</li><li>Overriding your staff's own calendar decisions</li><li>Any guaranteed reduction in no-shows</li></ul></div>
+<p class="svc-lede">The assistant offers open times from one calendar you choose. It books, moves, or cancels within the rules you set.</p>
+<p class="svc-cta"><a class="svc-link" href="contact.html">Request a setup call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
+</div>
+<div class="svc-side">
+<div class="svc-incl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Included</h4>
+<ul><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Connection to one calendar you own</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Rules for services, lengths, buffer time, and hours</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Confirmation to the caller</span></li></ul>
+</div>
+<div class="svc-excl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Safe boundaries</h4>
+<ul><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Calendars or booking tools we have not checked with you</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Overriding your staff's own calendar decisions</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Any guaranteed reduction in no-shows</span></li></ul>
+</div>
+</div>
 </div>
 </div>
 <div class="svc-panel" role="tabpanel" id="svc-remind" aria-labelledby="tab-remind" hidden>
+<div class="svc-split">
+<div class="svc-copy">
+<span class="svc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+<span class="svc-kicker">Job 04 of 4</span>
 <h3>Reminders</h3>
-<p class="lede">The assistant sends reminder calls or texts before appointments, asks the person to confirm or reschedule, and records the reply.</p>
-<div class="svc-cols">
-<div><h4>Included</h4><ul><li>Timing you choose, such as 24 hours before</li><li>Records of who opted in</li><li>STOP and opt-out handling for texts</li><li>Quiet hours you set, within the limits of the law</li></ul></div>
-<div><h4>Not included</h4><ul><li>Messages to anyone who has not agreed to receive them</li><li>Marketing messages</li><li>Reminders outside the rules set in your written scope</li></ul></div>
+<p class="svc-lede">The assistant sends reminder calls or texts before appointments. It asks people to confirm or reschedule, and logs the reply.</p>
+<p class="svc-cta"><a class="svc-link" href="contact.html">Request a setup call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
+</div>
+<div class="svc-side">
+<div class="svc-incl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Included</h4>
+<ul><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Timing you choose, such as 24 hours before</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Records of who opted in</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>STOP and opt-out handling for texts</span></li><li><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Quiet hours you set, within the limits of the law</span></li></ul>
+</div>
+<div class="svc-excl">
+<h4><span class="svc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Safe boundaries</h4>
+<ul><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Messages to anyone who has not agreed to receive them</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Marketing messages</span></li><li><span class="svc-dash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span>Reminders outside the rules set in your written plan</span></li></ul>
 </div>
 </div>
-<div class="svc-nav">
-<button class="btn btn-small btn-quiet" type="button" id="svc-prev">Previous</button>
-<span class="count" id="svc-count" aria-live="polite">1 / 4</span>
-<button class="btn btn-small btn-quiet" type="button" id="svc-next">Next</button>
+</div>
+</div>
+</div>
+<div class="svc-nav reveal">
+<button class="svc-arrow" type="button" id="svc-prev" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
+<div class="svc-meter">
+<span class="svc-counter" id="svc-count" aria-live="polite">1 / 4</span>
+<div class="svc-progress" aria-hidden="true"><i id="svc-progress"></i></div>
+<p class="svc-hint">Swipe or click to navigate</p>
+</div>
+<button class="svc-arrow" type="button" id="svc-next" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
 </div>
 </div>
 </section>
 
-<section class="section sec-world" data-world="0" id="faq" aria-labelledby="faq-title"><i class="sec-float" data-speed="100" aria-hidden="true"></i>
+<section class="section fxz fxz-faq" id="faq" aria-labelledby="faq-title">
+<div class="fxz-bg" aria-hidden="true"><span class="fxz-orb o1"></span><span class="fxz-orb o2"></span><span class="fxz-orb o3"></span><span class="fxz-shape sh1"></span><span class="fxz-shape sh2"></span><span class="fxz-shape sh3"></span><span class="fxz-shape sh4"></span><span class="fxz-shape sh5"></span><span class="fxz-grid"></span><span class="fxz-grain"></span></div>
 <div class="wrap">
-<div class="section-head reveal"><p class="eyebrow">Questions</p><h2 id="faq-title">Straight answers.</h2></div>
-<div class="reveal">
-<details class="faq-item"><summary>Is the assistant a real person?</summary><div class="answer"><p>No. Madadh's phone assistant is an AI system. It says so at the start of every call. If a caller asks whether they are speaking with a person or a machine, it answers truthfully.</p></div></details>
-<details class="faq-item"><summary>Can a caller still reach a person?</summary><div class="answer"><p>Yes, if you set a transfer rule for specific reasons or hours. If no one is available, the assistant takes a message and creates a ticket with the details.</p></div></details>
-<details class="faq-item"><summary>Does the assistant record calls?</summary><div class="answer"><p>Only if you turn recording on. When recording is on, the assistant tells the caller before the conversation continues. Florida generally requires the consent of every party before a private conversation is recorded, so calls to Florida numbers are handled under that rule. Final disclosure wording is subject to attorney review.</p></div></details>
-<details class="faq-item"><summary>Will you call or text people who did not ask?</summary><div class="answer"><p>No. Automated calls and texts go only to people who gave consent for that kind of message. We honor opt-outs, including STOP replies and requests to stop calling, and we follow the Telephone Consumer Protection Act and do-not-call rules.</p></div></details>
-<details class="faq-item"><summary>What does setup cost?</summary><div class="answer"><p>Setup is a one-time project. It is quoted after a discovery call and confirmed in writing before any work starts. This site does not list fixed prices. Ongoing support is optional and agreed separately.</p></div></details>
+<div class="section-head fxz-head reveal"><p class="eyebrow">Questions</p><h2 id="faq-title">Straight answers.</h2></div>
+<div class="fxz-faq-list reveal">
+<details class="faq-item"><summary>Is the assistant a real person?</summary><div class="answer"><p>No. Madadh's phone assistant is AI. It says so at the start of every call. If a caller asks, it tells the truth.</p></div></details>
+<details class="faq-item"><summary>Can a caller still reach a person?</summary><div class="answer"><p>Yes. You set a rule for which reasons or hours go to your team. If no one is available, the assistant takes a message and opens a ticket.</p></div></details>
+<details class="faq-item"><summary>Does the assistant record calls?</summary><div class="answer"><p>Only if you turn recording on. When it is on, the assistant tells the caller first. Recording rules depend on the state. Florida usually requires every person on the call to agree, so calls to Florida numbers follow that rule. A lawyer will review the final wording.</p></div></details>
+<details class="faq-item"><summary>Will you call or text people who did not ask?</summary><div class="answer"><p>No. We send automated calls and texts only to people who agreed to get them. We honor opt-outs, including STOP replies. We also follow the federal phone privacy rules (TCPA) and do-not-call lists.</p></div></details>
+<details class="faq-item"><summary>What does setup cost?</summary><div class="answer"><p>Setup is a one-time project. We give you a written quote after a discovery call, before any work starts. We do not list fixed prices here. Ongoing support is optional and agreed separately.</p></div></details>
 </div>
 <p class="note reveal" style="margin-top:24px"><a href="faq.html">Read all questions</a></p>
 </div>
 </section>
 
-<section class="section deep sec-world" data-world="5" id="ceo" aria-labelledby="ceo-title"><i class="sec-float" data-speed="180" aria-hidden="true"></i>
-<div class="wrap ceo reveal">
-<div>
+<section class="section fxz fxz-ceo" id="ceo" aria-labelledby="ceo-title">
+<div class="fxz-bg" aria-hidden="true"><span class="fxz-orb o1"></span><span class="fxz-orb o2"></span><span class="fxz-orb o3"></span><span class="fxz-shape sh1"></span><span class="fxz-shape sh2"></span><span class="fxz-shape sh3"></span><span class="fxz-shape sh4"></span><span class="fxz-shape sh5"></span><span class="fxz-grid"></span><span class="fxz-grain"></span></div>
+<div class="wrap">
+<div class="fxz-ceo-card reveal">
+<div class="fxz-ceo-mark" aria-hidden="true"><span class="fxz-ceo-ring"></span><span class="fxz-ceo-avatar">AZ</span></div>
+<div class="fxz-ceo-copy">
 <p class="eyebrow">Leadership</p>
 <h2 id="ceo-title">Arslan Zeya Khan</h2>
 <p class="role">CEO, Madadh</p>
-<p class="lede">Based in Jacksonville, Florida. Every setup begins with a discovery call before any work starts.</p>
+<p class="lede">Based in Jacksonville, Florida. Every setup starts with a short discovery call, before any work begins.</p>
+<div class="fxz-chips"><span class="fxz-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Jacksonville, Florida</span><span class="fxz-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Discovery call first</span></div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="section sec-world" data-world="6" id="contact" aria-labelledby="contact-title"><i class="sec-float" data-speed="120" aria-hidden="true"></i>
+<section class="section fxz fxz-contact" id="contact" aria-labelledby="contact-title">
+<div class="fxz-bg" aria-hidden="true"><span class="fxz-orb o1"></span><span class="fxz-orb o2"></span><span class="fxz-orb o3"></span><span class="fxz-shape sh1"></span><span class="fxz-shape sh2"></span><span class="fxz-shape sh3"></span><span class="fxz-shape sh4"></span><span class="fxz-shape sh5"></span><span class="fxz-grid"></span><span class="fxz-grain"></span></div>
 <div class="wrap grid-2">
-<div class="reveal">
+<div class="fxz-intro reveal">
 <p class="eyebrow">Contact</p>
 <h2 id="contact-title">Request a setup call.</h2>
-<p class="lede">Tell us about your business. We reply to set up a discovery call. To hear the assistant first, use the <a href="demo.html">demo page</a>.</p>
+<p class="lede">Tell us about your business. We reply to set up a short discovery call. Want to hear the assistant first? Try the <a href="demo.html">demo page</a>.</p>
+<div class="fxz-chips"><span class="fxz-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Reply by email</span><span class="fxz-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Short discovery call</span><span class="fxz-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Written quote first</span></div>
 </div>
 <form class="form reveal" id="contact-form" data-kind="contact" novalidate>
 <div class="form-grid">
@@ -487,9 +984,9 @@
 <div class="field"><label for="c-time">Best time to reach you</label><select id="c-time" name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
 <div class="field"><label for="c-interest">What interests you most</label><select id="c-interest" name="interest"><option>Not sure yet</option><option>Call answering</option><option>Ticket queue</option><option>Booking</option><option>Reminders</option></select></div>
 <div class="field"><label for="c-message">What would you like help with?</label><textarea id="c-message" name="message" rows="5"></textarea><p class="hint">Optional. Under 1,000 characters.</p><p class="error" id="contact-form-message-error"></p></div>
-<div class="check"><input id="c-consent" name="consent" type="checkbox" aria-required="true"><label for="c-consent">I agree that Madadh may contact me about this request at the phone number or email I entered. Consent is not required to buy anything. You can ask us to stop at any time. *</label></div>
+<div class="check"><input id="c-consent" name="consent" type="checkbox" aria-required="true"><label for="c-consent">I agree that Madadh may contact me about this request at the phone number or email I gave. Consent is not required to buy anything. Calls may come from a person or an automated system. I can ask you to stop at any time. *</label></div>
 <p class="error" id="contact-form-consent-error"></p>
-<div class="check"><input id="c-sms" name="sms_consent" type="checkbox"><label for="c-sms">Optional: I agree to receive automated texts about this request. Message and data rates may apply. Reply STOP to end texts.</label></div>
+<div class="check"><input id="c-sms" name="sms_consent" type="checkbox"><label for="c-sms">Optional: I agree to get automated texts about this request. Message and data rates may apply. Reply STOP to stop texts.</label></div>
 <div class="honeypot" aria-hidden="true">
 <label for="contact-website">Leave this field empty</label>
 <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -498,7 +995,7 @@
 <div data-turnstile class="turnstile-slot"></div>
 <div><button class="btn" type="submit">Send request</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
-<p class="note">Your details are used only to reply to this request. See the <a href="privacy.html">Privacy Policy</a>. Fields marked * are required.</p>
+<p class="note">We use your details only to reply. See the <a href="privacy.html">Privacy Policy</a>. * marks a required field.</p>
 </div>
 </form>
 </div>
@@ -507,8 +1004,8 @@
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div>
-<p class="footer-brand"><img src="assets/madadh-logo-512.png" alt="" width="44" height="44">Madadh</p>
-<p>AI phone assistant for small businesses. CEO: Arslan Zeya Khan, Jacksonville, Florida.</p>
+<p class="footer-brand"><img src="assets/madadh-logo.png" alt="Madadh" width="100" height="54"></p>
+<p>Madadh answers your business phone with AI. CEO: Arslan Zeya Khan, Jacksonville, Florida.</p>
 </div>
 <nav aria-label="Site">
 <h2>Explore</h2>
@@ -521,13 +1018,14 @@
 </nav>
 </div>
 <div class="wrap">
-<p class="legal-line">&copy; <span data-year></span> Madadh. The assistant tells every caller it is AI. Sample calls, businesses, and numbers on this site are invented for illustration.</p>
+<p class="legal-line">&copy; <span data-year></span> Madadh. Our assistant always tells callers it is AI. Sample calls, businesses, and numbers on this site are made up for illustration.</p>
 </div>
 </footer>
 <nav class="sticky-bar" aria-label="Quick actions">
 <a href="demo.html">See the demo</a>
 <a href="contact.html">Request a setup call</a>
 </nav>
-<script src="assets/site.js?v=50" defer></script>
+<script src="assets/dotfield.js?v=3" defer></script>
+<script src="assets/site.js?v=62" defer></script>
 </body>
 </html>

@@ -17,18 +17,18 @@
 
   /* ---------- Illustrative sample data (labelled on page) ---------- */
   var NAMES = [
-    'The call comes in', 'Madadh answers', 'The caller is understood', 'The ticket is written',
-    'Staff are told', 'The slot is booked', 'The reminder goes out'
+    'The call comes in', 'AI answers and says so', 'The details are captured', 'The ticket is written',
+    'Your team is notified', 'The slot is booked', 'The reminder goes out'
   ];
   var DUR = [3200, 3600, 6200, 4200, 3600, 4200, 4200];
   var VIEW = [
-    ['Caller POV: the phone rings at the front desk.', 'Team POV: the phone is in your queue, not on a hold list.'],
-    ['Caller POV: a greeting plays with the disclosure line.', 'Team POV: the call is answered and the disclosure is logged.'],
-    ['Caller POV: they speak naturally, in their own words.', 'Team POV: each turn is captured as a transcript line.'],
-    ['Caller POV: they hear what was written down.', 'Team POV: one ticket with the fields staff need.'],
-    ['Caller POV: nothing changes for them.', 'Team POV: the urgent item moves to the top of the queue.'],
-    ['Caller POV: they pick a time that is open.', 'Team POV: the slot is booked in the calendar.'],
-    ['Caller POV: a text or call comes back before the visit.', 'Team POV: the reminder is sent and the risk drops.']
+    ['What the caller hears: the phone rings at the front desk.', 'What your team sees: the call is in your queue, not lost on hold.'],
+    ['What the caller hears: a greeting that says it is AI.', 'What your team sees: the call is answered and the AI notice is logged.'],
+    ['What the caller hears: they talk in their own words.', 'What your team sees: each line becomes part of the transcript.'],
+    ['What the caller hears: a read-back of what was written down.', 'What your team sees: one ticket with the fields staff need.'],
+    ['What the caller hears: nothing changes for them.', 'What your team sees: the urgent item jumps to the top of the queue.'],
+    ['What the caller hears: they pick a time that is open.', 'What your team sees: the slot is booked in the calendar.'],
+    ['What the caller hears: a text or call comes before the visit.', 'What your team sees: the reminder goes out and fewer people forget.']
   ];
   var GREET = {
     en: 'Thanks for calling. This is the Madadh AI assistant. This call may be recorded.',
@@ -46,16 +46,16 @@
       tx: [
         ['Caller', 'Hi, water is coming through my kitchen ceiling.'],
         ['Madadh', 'I am sorry. Is water still coming in right now?'],
-        ['Caller', 'Yes, a lot. I have a bucket under it. Address is 14 Ash Lane.'],
-        ['Madadh', 'Thank you. I have logged this as urgent and passed it to on-call staff.']
+        ['Caller', 'Yes, a lot. I have a bucket under it. The address is 14 Ash Lane.'],
+        ['Madadh', 'Thanks. I have logged this as urgent and alerted the on-call team.']
       ],
       fields: [['Name', 'Sample caller'], ['Callback', '555-0142'], ['Address', '14 Ash Lane'], ['Issue', 'Active leak, kitchen ceiling'], ['Urgency', 'Emergency']],
       badge: ['Emergency', 'is-urgent'],
-      review: 'Ticket ready. Staff are notified before the caller hangs up.',
+      review: 'Ticket ready. Your team is alerted before the caller hangs up.',
       queue: [['Routine', 'Quote request, bathroom', '9:02 AM'], ['Routine', 'Boiler service, next month', '9:10 AM'], ['Emergency', 'Active leak, 14 Ash Lane', '2:14 AM']],
-      notify: 'On-call staff notified. Sample flow only.',
-      slotDay: null, slotLabel: 'No booking needed. The emergency goes straight to on-call.',
-      remind: 'Reminder is not needed for an emergency visit.', riskOn: 'Not applicable to this emergency.', riskOff: 'Not applicable to this emergency.'
+      notify: 'On-call team alerted. Sample flow only.',
+      slotDay: null, slotLabel: 'No booking needed. This emergency goes straight to on-call.',
+      remind: 'No reminder needed for an emergency visit.', riskOn: 'Not applicable to this emergency.', riskOff: 'Not applicable to this emergency.'
     },
     dental: {
       greet: 'en', clock: '11:40 AM', missed: 18, urgent: -1,
@@ -67,11 +67,11 @@
       ],
       fields: [['Name', 'Sample patient'], ['Callback', '555-0177'], ['Visit', 'Cleaning, moved'], ['Slot', 'Thursday 2:30 PM'], ['Reminder', 'Text, day before']],
       badge: ['Booked', 'is-ok'],
-      review: 'Slot is booked and the reminder is queued.',
+      review: 'The slot is booked and the reminder is set.',
       queue: [['Routine', 'Move cleaning, Thursday', '11:31 AM'], ['Routine', 'New patient enquiry', '11:36 AM'], ['Routine', 'Invoice question', '11:40 AM']],
-      notify: 'Front desk sees the booking. Sample flow only.',
+      notify: 'The front desk sees the booking. Sample flow only.',
       slotDay: 3, slotLabel: 'Thursday 2:30 PM. Booked in the sample calendar.',
-      remind: 'Text reminder queued for Wednesday, the day before.', riskOn: 'Reminder queued. Missed visit risk is lower with reminders.', riskOff: 'No reminder queued. Missed visit risk is higher without one.'
+      remind: 'Text reminder set for Wednesday, the day before.', riskOn: 'Reminder set. Fewer people forget their visit with a reminder.', riskOff: 'No reminder set. More people forget their visit without one.'
     },
     spanish: {
       greet: 'es', clock: '6:50 PM', missed: 9, urgent: 1,
@@ -85,9 +85,9 @@
       badge: ['Flagged', 'is-flag'],
       review: 'Ticket ready in Spanish. Billing sees the flag first.',
       queue: [['Routine', 'Hours question', '6:41 PM'], ['Flagged', 'Double charge, invoice', '6:48 PM'], ['Routine', 'Opening times', '6:50 PM']],
-      notify: 'Billing team notified. Sample flow only.',
+      notify: 'The billing team is alerted. Sample flow only.',
       slotDay: 1, slotLabel: 'Tuesday 10:00 AM. Booked in the sample calendar.',
-      remind: 'Reminder in Spanish queued for Monday.', riskOn: 'Reminder queued in Spanish. Missed visit risk is lower with reminders.', riskOff: 'No reminder queued. Missed visit risk is higher without one.'
+      remind: 'Reminder in Spanish set for Monday.', riskOn: 'Reminder set in Spanish. Fewer people forget their visit with a reminder.', riskOff: 'No reminder set. More people forget their visit without one.'
     },
     overflow: {
       greet: 'en', clock: '9:30 PM', missed: 15, urgent: -1,
@@ -103,22 +103,22 @@
       queue: [['Routine', 'Appointment request', '9:12 PM'], ['Routine', 'Question about quote', '9:20 PM'], ['Routine', 'Reschedule, Friday', '9:30 PM']],
       notify: 'Staff see the booking in the morning. Sample flow only.',
       slotDay: 4, slotLabel: 'Friday 9:00 AM. Booked in the sample calendar.',
-      remind: 'Confirmation message queued after the call.', riskOn: 'Confirmation queued. Missed visit risk is lower with reminders.', riskOff: 'No confirmation queued. Missed visit risk is higher without one.'
+      remind: 'Confirmation message set for after the call.', riskOn: 'Confirmation set. Fewer people forget their visit with a reminder.', riskOff: 'No confirmation set. More people forget their visit without one.'
     }
   };
 
   var COST = {
     monthly: [
-      { n: 'Answering service or seat', v: 0.8, t: 'Recurring every month, whether or not the phone rang. Shape only, not a price.' },
-      { n: 'After-hours and overflow hours', v: 0.55, t: 'Recurring. Paid for hours that cover overflow and out-of-hours calls. Shape only.' },
-      { n: 'Jobs lost to unanswered calls', v: 0.6, t: 'Lost work, not a bill. Shape only; your own number is in the calculator below.' },
-      { n: 'Your own phone and AI usage', v: 0.25, t: 'Recurring, on your own accounts if you choose them. Shape only.' }
+      { n: 'Answering service or seat', v: 0.8, t: 'You pay this every month, whether the phone rings or not. Shape only, not a price.' },
+      { n: 'After-hours and overflow hours', v: 0.55, t: 'You pay this every month for extra hours that cover overflow and after-hours calls. Shape only.' },
+      { n: 'Jobs lost to unanswered calls', v: 0.6, t: 'This is lost work, not a bill. Shape only. Put your own numbers in the calculator below.' },
+      { n: 'Your own phone and AI usage', v: 0.25, t: 'You pay this every month on your own accounts, if you choose them. Shape only.' }
     ],
     onetime: [
-      { n: 'Madadh setup (one-time)', v: 0.45, t: 'One-time. Covers design, build, configuration, testing and handover. The fee is in your signed proposal.' },
-      { n: 'Phone line (your account)', v: 0.2, t: 'Your own account, billed to you at pass-through cost. You own it after handover.' },
-      { n: 'AI usage (your account)', v: 0.25, t: 'Your own account, billed to you at pass-through cost. You own it after handover.' },
-      { n: 'Monthly Madadh maintenance', v: 0, t: 'Zero on purpose: there is no monthly Madadh maintenance contract to show.' }
+      { n: 'Madadh setup (one-time)', v: 0.45, t: 'One-time. Covers design, build, setup, testing, and handover. Your fee is in your signed quote.' },
+      { n: 'Phone line (your account)', v: 0.2, t: 'Your own account, billed at cost. You own it after handover.' },
+      { n: 'AI usage (your account)', v: 0.25, t: 'Your own account, billed at cost. You own it after handover.' },
+      { n: 'Monthly Madadh maintenance', v: 0, t: 'Zero on purpose. There is no monthly Madadh maintenance contract.' }
     ]
   };
 
@@ -303,8 +303,8 @@
     all('.pl-scene').forEach(function (sc) {
       sc.classList.toggle('is-on', Number(sc.getAttribute('data-scene')) === s);
     });
-    $('pl-now').textContent = 'Stage ' + (s + 1) + ' of 7: ' + NAMES[s];
-    $('pl-scrub').setAttribute('aria-valuetext', 'Stage ' + (s + 1) + ' of 7: ' + NAMES[s]);
+    $('pl-now').textContent = 'Step ' + (s + 1) + ' of 7: ' + NAMES[s];
+    $('pl-scrub').setAttribute('aria-valuetext', 'Step ' + (s + 1) + ' of 7: ' + NAMES[s]);
     var vi = st.view === 'team' ? 1 : 0;
     $('pl-view-text').textContent = VIEW[s][vi];
     ENTER[s]();
@@ -314,7 +314,7 @@
     st.playing = false;
     clearTimeout(st.playT);
     var b = $('pl-play');
-    b.textContent = 'Play the seven stages';
+    b.textContent = 'Play all seven steps';
     b.setAttribute('aria-pressed', 'false');
   };
 
