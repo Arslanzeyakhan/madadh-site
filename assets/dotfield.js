@@ -1,5 +1,5 @@
 /* DotField — React Bits component ported to vanilla JS (same WebGL2 dot-field shader).
-   Used only on the home page hero. Mount with window.MadadhDotField.mount(container, props). */
+   Used only on the home page hero. Mount with window.MaddadhDotField.mount(container, props). */
 (function () {
   'use strict';
 
@@ -720,5 +720,5 @@ void main() {
     };
   };
 
-  window.MadadhDotField = { mount: mount, worlds: WORLDS };
+  window.MaddadhDotField = { mount: mount, worlds: WORLDS };
 })();

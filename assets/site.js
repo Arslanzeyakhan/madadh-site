@@ -476,7 +476,7 @@
     var timer = null;
     /* DotField background for the hero only (assets/dotfield.js). */
     var dotHost = doc.getElementById('hero-dots');
-    var dotField = (dotHost && window.MadadhDotField) ? window.MadadhDotField.mount(dotHost, { world: 0 }) : null;
+    var dotField = (dotHost && window.MaddadhDotField) ? window.MaddadhDotField.mount(dotHost, { world: 0 }) : null;
     var manual = false;
     var ADVANCE_MS = 6000;
     /* Chart engine: one data table, rendered into every hero world. Sample data only. */
@@ -1110,13 +1110,13 @@
   }
 
   /* Cookie notice and analytics consent */
-  var CHOICE_KEY = 'madadh-cookie-choice';
+  var CHOICE_KEY = 'maddadh-cookie-choice';
   var banner = doc.getElementById('cookie-banner');
   var analyticsLoaded = false;
   var getChoice = function () { try { return window.localStorage.getItem(CHOICE_KEY); } catch (err) { return null; } };
   var saveChoice = function (v) { try { window.localStorage.setItem(CHOICE_KEY, v); } catch (err) { /* storage blocked */ } };
   var loadAnalytics = function () {
-    var id = window.MADADH_GA_ID;
+    var id = window.MADDADH_GA_ID;
     if (!id || analyticsLoaded) { return; }
     analyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -1142,7 +1142,7 @@
   }
 
   /* Turnstile: loads only when a site key is configured in the page head */
-  var tsKey = window.MADADH_TURNSTILE_SITE_KEY;
+  var tsKey = window.MADDADH_TURNSTILE_SITE_KEY;
   if (tsKey && doc.querySelector('[data-turnstile]')) {
     var ts = doc.createElement('script');
     ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
@@ -1152,11 +1152,11 @@
     doc.querySelectorAll('[data-turnstile]').forEach(function (el) { el.setAttribute('data-sitekey', tsKey); el.classList.add('cf-turnstile'); });
   }
 
-  /* Forms: contact and demo. Both post to the lead Worker set in window.MADADH_LEAD_ENDPOINT. */
+  /* Forms: contact and demo. Both post to the lead Worker set in window.MADDADH_LEAD_ENDPOINT. */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var PHONE_RE = /^\d{10}$/;
   var MIN_FILL_MS = 3000;
-  var LEAD_ENDPOINT = String(window.MADADH_LEAD_ENDPOINT || '');
+  var LEAD_ENDPOINT = String(window.MADDADH_LEAD_ENDPOINT || '');
   var newIdemKey = function () {
     if (window.crypto && window.crypto.randomUUID) { return window.crypto.randomUUID(); }
     return String(Date.now()) + '-' + Math.random().toString(36).slice(2);
@@ -1212,8 +1212,8 @@
       setStatus('', 'Sending…');
       var body = new FormData(form);
       body.set('form_kind', form.getAttribute('data-kind'));
-      if (!form._madadhIdem) { form._madadhIdem = newIdemKey(); }
-      body.set('idem_key', form._madadhIdem);
+      if (!form._maddadhIdem) { form._maddadhIdem = newIdemKey(); }
+      body.set('idem_key', form._maddadhIdem);
       body.set('source_page', window.location.pathname);
       body.set('utm', window.location.search ? window.location.search.slice(1, 300) : '');
       fetch(LEAD_ENDPOINT, { method: 'POST', body: body, headers: { 'Accept': 'application/json' } })
@@ -1222,7 +1222,7 @@
         })
         .then(function (r) {
           if (r.status === 200 && r.data.ok) {
-            form._madadhIdem = null;
+            form._maddadhIdem = null;
             form.reset();
             if (field('form_started')) { field('form_started').value = String(Date.now()); }
             setStatus('ok', r.data.message || 'Thanks. Your request was sent.');

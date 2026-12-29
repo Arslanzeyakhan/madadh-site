@@ -32,12 +32,12 @@
   ];
   var GREET = {
     en: 'Thanks for calling. This is the Maddadh AI assistant. This call may be recorded.',
-    es: 'Gracias por llamar. Este es el asistente de IA de Madadh. Esta llamada puede ser grabada.',
+    es: 'Gracias por llamar. Este es el asistente de IA de Maddadh. Esta llamada puede ser grabada.',
     ur: 'کال کرنے کا شکریہ۔ یہ Maddadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
   };
   var DISC = {
     en: 'This is the Maddadh AI assistant. This call may be recorded.',
-    es: 'Este es el asistente de IA de Madadh. Esta llamada puede ser grabada.',
+    es: 'Este es el asistente de IA de Maddadh. Esta llamada puede ser grabada.',
     ur: 'یہ Maddadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
   };
   var SCEN = {
