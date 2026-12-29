@@ -31,23 +31,23 @@
     ['What the caller hears: a text or call comes before the visit.', 'What your team sees: the reminder goes out and fewer people forget.']
   ];
   var GREET = {
-    en: 'Thanks for calling. This is the Madadh AI assistant. This call may be recorded.',
+    en: 'Thanks for calling. This is the Maddadh AI assistant. This call may be recorded.',
     es: 'Gracias por llamar. Este es el asistente de IA de Madadh. Esta llamada puede ser grabada.',
-    ur: 'کال کرنے کا شکریہ۔ یہ Madadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
+    ur: 'کال کرنے کا شکریہ۔ یہ Maddadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
   };
   var DISC = {
-    en: 'This is the Madadh AI assistant. This call may be recorded.',
+    en: 'This is the Maddadh AI assistant. This call may be recorded.',
     es: 'Este es el asistente de IA de Madadh. Esta llamada puede ser grabada.',
-    ur: 'یہ Madadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
+    ur: 'یہ Maddadh کا AI اسسٹنٹ ہے۔ اس کال کو ریکارڈ کیا جا سکتا ہے۔'
   };
   var SCEN = {
     plumbing: {
       greet: 'en', clock: '2:14 AM', missed: 12, urgent: 2,
       tx: [
         ['Caller', 'Hi, water is coming through my kitchen ceiling.'],
-        ['Madadh', 'I am sorry. Is water still coming in right now?'],
+        ['Maddadh', 'I am sorry. Is water still coming in right now?'],
         ['Caller', 'Yes, a lot. I have a bucket under it. The address is 14 Ash Lane.'],
-        ['Madadh', 'Thanks. I have logged this as urgent and alerted the on-call team.']
+        ['Maddadh', 'Thanks. I have logged this as urgent and alerted the on-call team.']
       ],
       fields: [['Name', 'Sample caller'], ['Callback', '555-0142'], ['Address', '14 Ash Lane'], ['Issue', 'Active leak, kitchen ceiling'], ['Urgency', 'Emergency']],
       badge: ['Emergency', 'is-urgent'],
@@ -61,9 +61,9 @@
       greet: 'en', clock: '11:40 AM', missed: 18, urgent: -1,
       tx: [
         ['Caller', 'I need to move my cleaning, is Thursday free?'],
-        ['Madadh', 'Let me check the calendar. Thursday has an opening at 2:30 PM.'],
+        ['Maddadh', 'Let me check the calendar. Thursday has an opening at 2:30 PM.'],
         ['Caller', 'Perfect, book that please. Can you text me a reminder?'],
-        ['Madadh', 'Booked. A text reminder will go out the day before.']
+        ['Maddadh', 'Booked. A text reminder will go out the day before.']
       ],
       fields: [['Name', 'Sample patient'], ['Callback', '555-0177'], ['Visit', 'Cleaning, moved'], ['Slot', 'Thursday 2:30 PM'], ['Reminder', 'Text, day before']],
       badge: ['Booked', 'is-ok'],
@@ -77,9 +77,9 @@
       greet: 'es', clock: '6:50 PM', missed: 9, urgent: 1,
       tx: [
         ['Caller', 'Hola, necesito hablar con alguien sobre mi factura.'],
-        ['Madadh', 'Con gusto le ayudo. ¿Es sobre un cobro que no reconoce?'],
+        ['Maddadh', 'Con gusto le ayudo. ¿Es sobre un cobro que no reconoce?'],
         ['Caller', 'Sí, hay un cargo doble. Mi número es el 555-0163.'],
-        ['Madadh', 'Gracias. Lo he registrado y lo paso al equipo de facturación.']
+        ['Maddadh', 'Gracias. Lo he registrado y lo paso al equipo de facturación.']
       ],
       fields: [['Nombre', 'Sample caller'], ['Teléfono', '555-0163'], ['Asunto', 'Cargo doble en factura'], ['Idioma', 'Español']],
       badge: ['Flagged', 'is-flag'],
@@ -93,9 +93,9 @@
       greet: 'en', clock: '9:30 PM', missed: 15, urgent: -1,
       tx: [
         ['Caller', 'Can I still book an appointment for this week?'],
-        ['Madadh', 'Yes. The calendar has openings on Friday morning.'],
+        ['Maddadh', 'Yes. The calendar has openings on Friday morning.'],
         ['Caller', 'Friday at nine works.'],
-        ['Madadh', 'Done. You will get a confirmation message after this call.']
+        ['Maddadh', 'Done. You will get a confirmation message after this call.']
       ],
       fields: [['Name', 'Sample caller'], ['Callback', '555-0191'], ['Request', 'Appointment this week'], ['Slot', 'Friday 9:00 AM']],
       badge: ['Booked', 'is-ok'],
@@ -115,10 +115,10 @@
       { n: 'Your own phone and AI usage', v: 0.25, t: 'You pay this every month on your own accounts, if you choose them. Shape only.' }
     ],
     onetime: [
-      { n: 'Madadh setup (one-time)', v: 0.45, t: 'One-time. Covers design, build, setup, testing, and handover. Your fee is in your signed quote.' },
+      { n: 'Maddadh setup (one-time)', v: 0.45, t: 'One-time. Covers design, build, setup, testing, and handover. Your fee is in your signed quote.' },
       { n: 'Phone line (your account)', v: 0.2, t: 'Your own account, billed at cost. You own it after handover.' },
       { n: 'AI usage (your account)', v: 0.25, t: 'Your own account, billed at cost. You own it after handover.' },
-      { n: 'Monthly Madadh maintenance', v: 0, t: 'Zero on purpose. There is no monthly Madadh maintenance contract.' }
+      { n: 'Monthly Maddadh maintenance', v: 0, t: 'Zero on purpose. There is no monthly Maddadh maintenance contract.' }
     ]
   };
 

@@ -597,7 +597,7 @@
             var span = doc.createElement('span');
             span.className = 'tr-word';
             var clean = part.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '').toLowerCase();
-            if (clean === 'madadh') { span.className += ' tr-hl-sage'; }
+            if (clean === 'maddadh') { span.className += ' tr-hl-sage'; }
             else if (clean === 'emergencies') { span.className += ' tr-hl-amber'; }
             span.textContent = part;
             frag.appendChild(span);
