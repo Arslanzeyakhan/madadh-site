@@ -1707,3 +1707,14 @@ th{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.
 @media (max-width:900px){.ios-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.ios-card{transition:none!important}.ios-card:hover{transform:none!important}}
 @media (prefers-reduced-transparency:reduce){.ios-tabbar{background:rgba(40,40,42,.92);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.ios-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ios-card-wide{text-align:left}
+.ios-app-head{display:flex;gap:20px;align-items:center;margin-bottom:28px}
+.ios-app-icon{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.ios-app-head h3{margin:0 0 4px;font-family:inherit;font-size:2rem;font-weight:700;letter-spacing:-.02em;color:#1D1D1F}
+.ios-tagline{margin:0 0 10px;color:#6E6E73;font-size:1.05rem}
+.ios-copy-left p{max-width:none;margin:0 0 16px}
+.ios-copy-left strong{color:#1D1D1F}
+.ios-features{margin:0 0 18px;padding-left:20px;color:#424245;line-height:1.55}
+.ios-features li{margin:0 0 8px}
+@media (max-width:900px){.ios-grid-two{grid-template-columns:1fr}}
