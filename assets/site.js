@@ -1314,7 +1314,7 @@
       card.addEventListener('pointermove',function(ev){
         var r=card.getBoundingClientRect();
         var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
-        card.style.transform='perspective(1100px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-4px)';
+        card.style.transform='perspective(1100px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-4px)';card.style.setProperty('--mx',((x+.5)*100)+'%');card.style.setProperty('--my',((y+.5)*100)+'%');
       });
       card.addEventListener('pointerleave',function(){card.style.transform='';});
     });
