@@ -1718,3 +1718,20 @@ th{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.
 .ios-features{margin:0 0 18px;padding-left:20px;color:#424245;line-height:1.55}
 .ios-features li{margin:0 0 8px}
 @media (max-width:900px){.ios-grid-two{grid-template-columns:1fr}}
+
+/* Apple-style motion — iOS section ONLY */
+#ios-apps{overflow:hidden}
+#ios-apps .ios-title,#ios-apps .ios-sub,#ios-apps .ios-eyebrow{will-change:transform,opacity}
+#ios-apps .ios-card{transform-style:preserve-3d;will-change:transform}
+#ios-apps .ios-phone{transition:transform .8s cubic-bezier(.22,1,.36,1);will-change:transform}
+#ios-apps .ios-app-icon{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+#ios-apps .ios-rows span{transform-origin:left center}
+#ios-apps.ios-anim .ios-card{opacity:0;transform:translateY(64px) scale(.96)}
+#ios-apps.ios-anim .ios-card.ios-in{opacity:1;transform:translateY(0) scale(1);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.23,1,.32,1)}
+#ios-apps.ios-anim .ios-card:nth-child(2).ios-in{transition-delay:.15s}
+#ios-apps.ios-anim .ios-rows span{transform:scaleX(.4);opacity:.3;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s}
+#ios-apps.ios-anim .ios-card.ios-in .ios-rows span{transform:scaleX(1);opacity:1}
+#ios-apps.ios-anim .ios-card.ios-in .ios-rows span:nth-child(2){transition-delay:.25s}
+#ios-apps.ios-anim .ios-card.ios-in .ios-rows span:nth-child(3){transition-delay:.4s}
+@media (hover:hover) and (pointer:fine){#ios-apps .ios-card:hover .ios-phone{transform:translateY(-10px) rotate(-1.2deg) scale(1.03)}#ios-apps .ios-card:hover .ios-app-icon{transform:scale(1.06) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#ios-apps .ios-card,#ios-apps .ios-phone,#ios-apps .ios-app-icon,#ios-apps .ios-rows span{transition:none!important;transform:none!important;opacity:1!important}}
