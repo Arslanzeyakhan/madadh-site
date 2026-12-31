@@ -115,10 +115,10 @@
       { n: 'Your own phone and AI usage', v: 0.25, t: 'You pay this every month on your own accounts, if you choose them. Shape only.' }
     ],
     onetime: [
-      { n: 'Maddadh setup (one-time)', v: 0.45, t: 'One-time. Covers design, build, setup, testing, and handover. Your fee is in your signed quote.' },
+      { n: 'Maddadh setup (scoped)', v: 0.45, t: 'Scoped after discovery. Covers design, build, setup, testing, and handover. Your quote is confirmed in writing before work starts.' },
       { n: 'Phone line (your account)', v: 0.2, t: 'Your own account, billed at cost. You own it after handover.' },
       { n: 'AI usage (your account)', v: 0.25, t: 'Your own account, billed at cost. You own it after handover.' },
-      { n: 'Monthly Maddadh maintenance', v: 0, t: 'Zero on purpose. There is no monthly Maddadh maintenance contract.' }
+      { n: 'Optional ongoing support', v: 0.15, t: 'Optional and scoped separately in writing if you want Maddadh to keep optimizing the system.' }
     ]
   };
 
